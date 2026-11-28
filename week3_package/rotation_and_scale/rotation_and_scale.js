@@ -1,4 +1,3 @@
-
 function setup(){
     createCanvas(1080, 720);
     rectMode(CENTER);
