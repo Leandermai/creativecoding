@@ -1,14 +1,28 @@
-let circle;
+let movers = [];
+let attractor;
 
 function setup(){
     createCanvas(600, 600);
-    circle = new Circle();
+    for(let i = 0; i < 10; i++){
+        let x = random(width);
+        let y = random(height);
+        let m = random(50, 150);
+        movers[i] = new Mover(x, y, m);
+    }
+    attractor = new Attractor(mouseX, mouseY, 5);
 }
 
 
 function draw(){
     background(0);
-    circle.update();
-    circle.edge();
-    circle.show();
+    for(let mover of movers){
+    mover.update();
+    mover.show();
+    attractor.attract(mover);
+    }
+    //attractor.show();
+    
+    if(mouseIsPressed){
+        attractor.attract * -1;
+    }
 }
