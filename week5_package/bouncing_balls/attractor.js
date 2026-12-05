@@ -18,6 +18,10 @@ class Attractor{
         let str = G * (this.mass * mover.mass) / distance;
 
         force.setMag(str);
+
+        if(mouseIsPressed){
+            force.mult(-1);
+        }
         mover.applyForce(force);
     }
 }
