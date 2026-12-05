@@ -3,14 +3,14 @@ class Mover{
       this.position = createVector(x, y);
       this.velocity = p5.Vector.random2D();
       this.acceleration = createVector(0, 0);
-      this.mass = this.mass;
+      this.mass = m;
       this.r = sqrt(this.mass) * 2;
     }
 
     update(){
       this.velocity.add(this.acceleration);
-      this.pos.add(this.velocity);
-      this.acceleration.set(0.0);
+      this.position.add(this.velocity);
+      this.acceleration.set(0, 0);
     }
 
     applyForce(force){
@@ -21,6 +21,6 @@ class Mover{
     show(){
         stroke(0);
         fill(200);
-        circle(this.position.x, this.position.y, 50)
+        circle(this.position.x, this.position.y, this.r * 2);
     }
 }

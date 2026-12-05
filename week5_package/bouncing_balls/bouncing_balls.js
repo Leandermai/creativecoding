@@ -2,7 +2,7 @@ let movers = [];
 let attractor;
 
 function setup(){
-    createCanvas(600, 600);
+    createCanvas(2048, 2048);
     for(let i = 0; i < 10; i++){
         let x = random(width);
         let y = random(height);
@@ -15,14 +15,11 @@ function setup(){
 
 function draw(){
     background(0);
+    attractor.position.set(mouseX, mouseY);
     for(let mover of movers){
-    mover.update();
-    mover.show();
-    attractor.attract(mover);
+        mover.update();
+        mover.show();
+        attractor.attract(mover);
     }
-    //attractor.show();
-    
-    if(mouseIsPressed){
-        attractor.attract * -1;
-    }
+    attractor.show();
 }
