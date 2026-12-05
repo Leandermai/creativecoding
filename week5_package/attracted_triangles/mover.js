@@ -1,26 +1,35 @@
-class Mover{
-    constructor(x, y, m){
-      this.position = createVector(x, y);
-      this.velocity = p5.Vector.random2D();
-      this.acceleration = createVector(0, 0);
-      this.mass = m;
-      this.r = sqrt(this.mass) * 2;
-    }
+class Mover {
+  constructor(x, y, m) {
+    this.position = createVector(x, y);
+    this.velocity = p5.Vector.random2D();
+    this.acceleration = createVector(0, 0);
+    this.angle = 0;
+  }
 
-    update(){
-      this.velocity.add(this.acceleration);
-      this.position.add(this.velocity);
-      this.acceleration.set(0, 0);
+  checkEdges() {
+    if (this.position.x > width || this.position.x < 0) {
+      this.velocity.x *= -1;
     }
+    
+    if (this.position.y > height || this.position.y < 0) {
+      this.velocity.y *= -1;
+    }
+  }
 
-    applyForce(force){
-      let f = p5.Vector.div(force, this.mass);
-      this.acceleration.add(f);
-    }
+  update() {
+    this.velocity.add(this.acceleration);
+    this.velocity.limit(10);
+    this.position.add(this.velocity);
+    this.acceleration.set(0, 0);
+    this.angle = atan2(this.velocity.y, this.velocity.x);
+    this.checkEdges();
+  }
 
-    show(){
-        stroke(0);
-        fill(200);
-        triangle(this.position.x, this.position.y, this.r * 2);
-    }
+  show() {
+    push();
+    translate(this.position.x, this.position.y);
+    rotate(this.angle);
+    triangle(0, -7, 20, 0, 0, 7);
+    pop();
+  }
 }
