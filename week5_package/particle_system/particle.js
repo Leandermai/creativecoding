@@ -19,6 +19,7 @@ class Particle{
         this.alpha -= 5;
     }
 
+    //verschwinden nach einer zeit
     finish(){
         return this.alpha < 0;
     }

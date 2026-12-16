@@ -5,6 +5,7 @@ function setup() {
   colorMode(HSB, 100, 100, 100);
 }
 
+//mathe o.o
 function drawRose(amplitude, n, d, offset) {
   let k = n / d;
   randomSeed(int(k * 10000));

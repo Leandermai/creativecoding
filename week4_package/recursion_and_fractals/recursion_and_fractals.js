@@ -9,6 +9,8 @@ function setup() {
 function draw() {
     background(220);
     translate(width / 2, height / 2);
+
+    //je weiter mouse auf x-achse desto mehr fractals
     let recursion = map(mouseX, 0, width, 1, 5);
     drawFractal(floor(recursion));
 }
@@ -18,7 +20,6 @@ function drawFractal(recursionDepth) {
         circle(0, 0, width);
     } else {
         recursionDepth--;
-
         rotate(0.5 * frameCount);
         scale(0.3);
 
@@ -33,3 +34,4 @@ function drawFractal(recursionDepth) {
         }
     }
 }
+//i cast feel tongue in mouth

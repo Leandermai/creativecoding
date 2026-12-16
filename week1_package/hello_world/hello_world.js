@@ -6,6 +6,7 @@ function setup(){
     colorMode(RGB, 255);
     background(220, 236, 201);
 
+    //array jumpscare o.o erstellt 3 random greens
     greens = [
     color(163, 199, 109),
     color(98, 155, 69),
@@ -22,6 +23,7 @@ function draw(){
     }
     noStroke();
     fill(random(greens));
+
     let random_x = random(width);
     let random_y = random(height);
     let size = random(10, 50)

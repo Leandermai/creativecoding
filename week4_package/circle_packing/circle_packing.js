@@ -16,10 +16,12 @@ class Circle{
         }
     }
 
+    //keine circles auf dem rand generieren
     edges(){
-    return (this.x + this.r >= width ||this.x - this.r <= 0 ||this.y + this.r >= height ||this.y - this.r <= 0);
+    return (this.x + this.r >= width || this.x - this.r <= 0 || this.y + this.r >= height || this.y - this.r <= 0);
     }
 
+    //erstellt circle
     show(){
         fill(255);
         noStroke();
@@ -37,9 +39,9 @@ function createCircle(){
     let y = spot.y;
     let valid = true;
 
+    //falls anderer circle zu nahe dran mach keinen circle
     for(let other of circles){
         let d = dist(x, y, other.x, other.y);
-
         if(d < other.r + 1){
             valid = false;
             break;
@@ -57,6 +59,7 @@ function setup(){
     createCanvas(554, 554);
     img.loadPixels();
 
+    //ueber bild gehen und nach validen spots suchen (schau nach rgb value)
     for(let x = 0; x < img.width; x++){
         for(let y = 0; y < img.height; y++){
             let index = (x + y * img.width) * 4;

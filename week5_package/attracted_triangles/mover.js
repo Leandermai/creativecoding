@@ -6,6 +6,7 @@ class Mover {
     this.angle = 0;
   }
 
+  //falls an edges, bounce on it
   checkEdges() {
     if (this.position.x > width || this.position.x < 0) {
       this.velocity.x *= -1;
@@ -16,15 +17,19 @@ class Mover {
     }
   }
 
+  //update aktuelle position
   update() {
     this.velocity.add(this.acceleration);
     this.velocity.limit(10);
     this.position.add(this.velocity);
     this.acceleration.set(0, 0);
+
+    //berechnet richtum zum vector
     this.angle = atan2(this.velocity.y, this.velocity.x);
     this.checkEdges();
   }
 
+  //generiert triangles
   show() {
     push();
     translate(this.position.x, this.position.y);

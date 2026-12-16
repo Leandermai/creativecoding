@@ -23,8 +23,10 @@ function draw(){
             push();
             translate(i * rectSize, j * rectSize)
 
-            //get rotated idiot
+            //get rotated again idiot
             let rotationFactor = sin(frameCount) * maxRotationFactor;
+
+            //je weiter unten im grid desto mehr werden die idiots gerotated
             translate(rotationFactor * random(-1, 1) * j, rotationFactor * random(-1, 1) * j);
             rotate(rotationFactor * random(-1, 1) * j);
 

@@ -14,13 +14,14 @@ function setup() {
     background(220);
     noStroke();
 
+    //array jumpscare take two <.<
     colors = [
         color(random(255), random(255), random(255)),
         color(random(255), random(255), random(255)),
         color(random(255), random(255), random(255))
     ];
 
-    noLoop();
+    noLoop(); // ;_;
 }
 
 function draw() {
@@ -32,10 +33,11 @@ function draw() {
             //nur random generiert float Zahl, deswegen math.floor -> rundet ab für ganze Zahlen
             let randomColor = colors[Math.floor(random(colors.length))];
             fill(randomColor);
+
+            //fuer symmetrie
             drawRect(i, j);
             drawRect(i, invaderPixels - 1 -j);
             }
         }
 }
-
 //rawr

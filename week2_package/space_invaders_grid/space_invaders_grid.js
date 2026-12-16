@@ -10,6 +10,7 @@ let canvasWidth = 1024;
 let canvasHeight = 1024;
 let colors = [];
 
+//basically code aus der space_invaders.js
 function drawInvader(width, height, invaderPixels) {
     let scaleX = width / invaderPixels;
     let scaleY = height / invaderPixels;
@@ -46,8 +47,12 @@ function draw() {
     background(0);
     let size = 50;
     let spacing = 10;
+
+    //spacing zwischen den invaders
     let rows = Math.floor(height / (size + spacing));
     let columns = Math.floor(width / (size + spacing));
+
+    //fuer jede stelle einen invader machen
     for (let i = 0; i < rows; i++) {
         let y = i * (size + spacing);
         for (let j = 0; j < columns; j++) {
@@ -59,3 +64,4 @@ function draw() {
         }
     }
 }
+//i cast manual blinking

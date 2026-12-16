@@ -10,7 +10,6 @@ function draw(){
     translate(1080 / 2, 720 / 2);
 
     let iterations = 100;
-    let angle = frameCount * 0.1;
 
     for(let i = 0; i < iterations; i++){
         //get rotated idiot
@@ -20,3 +19,4 @@ function draw(){
         rect(0, 0, 1000, 700);
     }
 }
+//i cast manual breathing

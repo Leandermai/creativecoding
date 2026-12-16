@@ -19,6 +19,7 @@ class Attractor{
 
         force.setMag(str);
 
+        //balls weg von cursor
         if(mouseIsPressed){
             force.mult(-1);
         }

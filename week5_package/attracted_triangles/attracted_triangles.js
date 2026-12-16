@@ -14,18 +14,21 @@ function draw() {
     fill(200);
     noStroke();
 
+    //vector der auf mouse zeigt
     let mouse = createVector(mouseX, mouseY);
     
     for (let mover of movers) {    
+
+      //the missile knows where it is because it knows where it isnt
         let direction = p5.Vector.sub(mouse, mover.position);
         direction.normalize();
         direction.mult(0.5);
 
+        //wenn mouse pressed dann weg von mouse
         mover.acceleration = mouseIsPressed ? direction.copy().mult(-1): direction.copy();
         mover.update();
         mover.show();
     }
     
-  fill(mouseIsPressed ? 120 : 80);
   circle(mouseX, mouseY, 20);
 }
