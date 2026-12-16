@@ -15,6 +15,8 @@ function setup(){
 
 function draw(){
     background(0);
+    
+    //warum attractor und mover krallah wiese
     attractor.position.set(mouseX, mouseY);
     for(let mover of movers){
         mover.update();
@@ -23,3 +25,4 @@ function draw(){
     }
     attractor.show();
 }
+//rawr 2

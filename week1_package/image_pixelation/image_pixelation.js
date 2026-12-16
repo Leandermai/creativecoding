@@ -33,7 +33,7 @@ function draw(){
     for(let i = 0; i < img.width; i += spacing){
         for(let j = 0; j < img.height; j += spacing){
 
-            //nimmt farbe von bild
+            //farbe von bild
             let c = img.get(i, j);
             fill(c);
             
