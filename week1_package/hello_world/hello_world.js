@@ -21,7 +21,8 @@ function draw(){
     if(mouseIsPressed){
         frameRate(60);
     }
-    noStroke();
+
+    noStroke(); // i hope so
     fill(random(greens));
 
     let random_x = random(width);

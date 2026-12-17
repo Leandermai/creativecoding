@@ -34,7 +34,7 @@ function draw() {
             let randomColor = colors[Math.floor(random(colors.length))];
             fill(randomColor);
 
-            //fuer symmetrie
+            //fuer symmetrie krallah wiese
             drawRect(i, j);
             drawRect(i, invaderPixels - 1 -j);
             }

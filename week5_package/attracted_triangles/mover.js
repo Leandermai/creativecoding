@@ -24,7 +24,7 @@ class Mover {
     this.position.add(this.velocity);
     this.acceleration.set(0, 0);
 
-    //berechnet richtung  zum vector
+    //berechnet richtung zum vector der auf mouse zeigt
     this.angle = atan2(this.velocity.y, this.velocity.x);
     this.checkEdges();
   }

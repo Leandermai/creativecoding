@@ -9,7 +9,7 @@ class Boid {
         this.maxSpeed = 2;
     }
 
-    edges() {
+    edges(){
         if (this.position.x > width) {
             this.position.x = 0;
         } else if (this.position.x < 0) {
@@ -23,12 +23,12 @@ class Boid {
         }
     }
 
-    separation(boids) {
+    separation(boids){
         let perception = 50;
         let steering = createVector();
         let total = 0;
 
-        for (let other of boids) {
+        for(let other of boids){
             let d = dist(
                 this.position.x,
                 this.position.y,
@@ -36,31 +36,29 @@ class Boid {
                 other.position.y
             );
 
-            if (other != this && d < perception) {
+            if(other != this && d < perception){
                 let diff = p5.Vector.sub(this.position, other.position);
-
                 diff.div(d);
                 steering.add(diff);
                 total++;
             }
         }
 
-        if (total > 0) {
+        if(total > 0){
             steering.div(total);
             steering.setMag(this.maxSpeed);
             steering.sub(this.velocity);
             steering.limit(this.maxForce);
         }
-
         return steering;
     }
 
-    align(boids) {
+    align(boids){
         let perception = 100;
         let steering = createVector();
         let total = 0;
 
-        for (let other of boids) {
+        for(let other of boids){
             let d = dist(
                 this.position.x,
                 this.position.y,
@@ -68,28 +66,27 @@ class Boid {
                 other.position.y
             );
 
-            if (other != this && d < perception) {
+            if(other != this && d < perception){
                 steering.add(other.velocity);
                 total++;
             }
         }
 
-        if (total > 0) {
+        if (total > 0){
             steering.div(total);
             steering.setMag(this.maxSpeed);
             steering.sub(this.velocity);
             steering.limit(this.maxForce);
         }
-
         return steering;
     }
 
-    cohesion(boids) {
+    cohesion(boids){
         let perception = 50;
         let steering = createVector();
         let total = 0;
 
-        for (let other of boids) {
+        for(let other of boids){
             let d = dist(
                 this.position.x,
                 this.position.y,
@@ -103,7 +100,7 @@ class Boid {
             }
         }
 
-        if (total > 0) {
+        if(total > 0){
             steering.div(total);
             steering.sub(this.position);
             steering.setMag(this.maxSpeed);
@@ -114,7 +111,7 @@ class Boid {
         return steering;
     }
 
-    flock(boids) {
+    flock(boids){
         this.acceleration.mult(0);
 
         let alignment = this.align(boids);
@@ -126,13 +123,13 @@ class Boid {
         this.acceleration.add(separation);
     }
 
-    update() {
+    update(){
         this.position.add(this.velocity);
         this.velocity.add(this.acceleration);
         this.velocity.limit(this.maxSpeed);
     }
 
-    show() {
+    show(){
         strokeWeight(8);
         stroke(255);
         point(this.position.x, this.position.y);
