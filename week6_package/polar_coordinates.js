@@ -1,37 +1,30 @@
-function setup() {
-  createCanvas(1024, 1024);
-  stroke(0);
-  noFill();
-  colorMode(HSB, 100, 100, 100);
+let d = 8;
+let n = 5;
+let sliderD;
+let sliderN;
+
+function setup(){
+    createCanvas(400, 400);
+    sliderD = createSlider(1, 10, 5);
+    sliderN = createSlider(1, 10, 5);
+
 }
 
-//mathe o.o
-function drawRose(amplitude, n, d, offset) {
-  let k = n / d;
-  randomSeed(int(k * 10000));
-  stroke(random(0, 100), random(0, 80), 100);
+function draw(){
+    let k = sliderN.value() / sliderD.value();
+    background(51);
+    translate(width / 2, height / 2);
 
-  beginShape();
-  for (let a = 0; a < TWO_PI * d; a += 0.1) {
-    let r = amplitude * cos(k * a) + offset;
-    let x = r * cos(a);
-    let y = r * sin(a);
-    vertex(x, y);
-  }
-  endShape(CLOSE);
-}
+    beginShape();
+    stroke(255);
+    strokeWeight(4);
+    noFill();
 
-function draw() {
-  background(0);
-  let cellSize = 120;
-  let animation = (1 + sin(0.001 * millis())) * cellSize / 8;
-
-  for (let n = 1; n < 8; n++) {
-    for (let d = 1; d < 10; d++) {
-      push();
-      translate(n * cellSize, d * cellSize);
-      drawRose(cellSize / 3 - animation, n, d, animation);
-      pop();
+    for(let a = 0; a < TWO_PI * sliderD.value(); a += 0.02){
+        let r = 200 * cos(k * a);
+        let x = r * cos(a);
+        let y = r * sin(a);
+        vertex(x, y);
     }
-  }
+    endShape(CLOSE);
 }
